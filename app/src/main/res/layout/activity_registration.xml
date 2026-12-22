@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- Верхняя градиентная область -->
+    <View
+        android:id="@+id/headerBackground"
+        android:layout_width="match_parent"
+        android:layout_height="360dp"
+        android:background="@drawable/splash_background"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Заголовок -->
+    <TextView
+        android:id="@+id/tvRegistrationTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Registration"
+        android:textColor="#FFFFFF"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="66dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Карточка регистрации -->
+    <LinearLayout
+        android:id="@+id/registrationCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="#FFFFFF"
+        android:elevation="6dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginTop="112dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Full name"
+            android:textColor="#777777"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/etFullName"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:hint="Maria Martinez"
+            android:textSize="14sp"
+            android:singleLine="true"
+            android:inputType="textPersonName"
+            android:padding="0dp"
+            android:backgroundTint="#DDDDDD" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email"
+            android:textColor="#4548C8"
+            android:textSize="12sp"
+            android:layout_marginTop="12dp" />
+
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:hint="m.martinez@gmail.com"
+            android:textSize="14sp"
+            android:singleLine="true"
+            android:inputType="textEmailAddress"
+            android:padding="0dp"
+            android:backgroundTint="#4548C8" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Password"
+            android:textColor="#4548C8"
+            android:textSize="12sp"
+            android:layout_marginTop="12dp" />
+
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:hint="Password"
+            android:textSize="14sp"
+            android:singleLine="true"
+            android:inputType="textPassword"
+            android:padding="0dp"
+            android:backgroundTint="#4548C8" />
+
+        <CheckBox
+            android:id="@+id/cbRules"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="I agree with the rules"
+            android:textSize="12sp"
+            android:checked="true"
+            android:layout_marginTop="8dp" />
+
+        <CheckBox
+            android:id="@+id/cbNewsletter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="I do not want to receive newsletter"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnSignUp"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Sign Up"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#4548C8"
+            android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <!-- Подпись для социальных сетей -->
+    <TextView
+        android:id="@+id/tvContinueWith"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="or continue with"
+        android:textSize="14sp"
+        android:textColor="#222222"
+        android:layout_marginTop="20dp"
+        app:layout_constraintTop_toBottomOf="@id/registrationCard"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Facebook -->
+    <Button
+        android:id="@+id/btnFacebook"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:text="f"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#4267A9"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvContinueWith"
+        app:layout_constraintEnd_toStartOf="@id/btnGoogle"
+        app:layout_constraintHorizontal_bias="0.85"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Google -->
+    <Button
+        android:id="@+id/btnGoogle"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:text="G"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#E94343"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvContinueWith"
+        app:layout_constraintStart_toEndOf="@id/btnFacebook"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.15" />
+
+    <!-- Переход на вход -->
+    <TextView
+        android:id="@+id/tvAlreadyAccount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Already have an account? Sign In"
+        android:textSize="13sp"
+        android:textColor="#222222"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/btnFacebook"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
