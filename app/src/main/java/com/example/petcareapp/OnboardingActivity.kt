@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -14,6 +15,8 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 
 class OnboardingActivity : AppCompatActivity() {
+
+    private val splashViewModel: SplashViewModel by viewModels()
 
     private lateinit var viewPager: ViewPager2
     private lateinit var indicatorAdapter: IndicatorAdapter
@@ -61,16 +64,11 @@ class OnboardingActivity : AppCompatActivity() {
         viewPager = findViewById(R.id.viewPager)
         btnOnboarding = findViewById(R.id.btnOnboarding)
 
-        val rvIndicators =
-            findViewById<RecyclerView>(R.id.rvIndicators)
+        val rvIndicators = findViewById<RecyclerView>(R.id.rvIndicators)
+        val tvSignIn = findViewById<TextView>(R.id.tvOnboardingSignIn)
 
-        val tvSignIn =
-            findViewById<TextView>(R.id.tvOnboardingSignIn)
-
-        // ViewPager2
         viewPager.adapter = OnboardingAdapter(pages)
 
-        // RecyclerView
         indicatorAdapter = IndicatorAdapter(pages.size)
 
         rvIndicators.layoutManager = LinearLayoutManager(
@@ -78,45 +76,46 @@ class OnboardingActivity : AppCompatActivity() {
             LinearLayoutManager.HORIZONTAL,
             false
         )
-
         rvIndicators.adapter = indicatorAdapter
 
-        // Отслеживание текущей страницы
+        // Восстанавливаем текущую страницу из ViewModel
+        viewPager.setCurrentItem(
+            splashViewModel.getCurrentPage(),
+            false
+        )
+
+        updateOnboardingButton()
+
         viewPager.registerOnPageChangeCallback(
             object : ViewPager2.OnPageChangeCallback() {
-
                 override fun onPageSelected(position: Int) {
+                    splashViewModel.setCurrentPage(position)
                     indicatorAdapter.updateSelectedPosition(position)
-
-                    btnOnboarding.text =
-                        if (position == pages.lastIndex) {
-                            "Get started"
-                        } else {
-                            "Next"
-                        }
+                    updateOnboardingButton()
                 }
             }
         )
 
-        // Кнопка Next / Get started
         btnOnboarding.setOnClickListener {
-            val currentPosition = viewPager.currentItem
-
-            if (currentPosition < pages.lastIndex) {
-                viewPager.currentItem = currentPosition + 1
+            if (!splashViewModel.isLastPage(pages.size)) {
+                val nextPage = splashViewModel.getNextPage(pages.size)
+                viewPager.currentItem = nextPage
             } else {
-                startActivity(
-                    Intent(this, MainActivity::class.java)
-                )
+                startActivity(Intent(this, MainActivity::class.java))
                 finish()
             }
         }
 
-        // Переход к авторизации
         tvSignIn.setOnClickListener {
-            startActivity(
-                Intent(this, SignInActivity::class.java)
-            )
+            startActivity(Intent(this, SignInActivity::class.java))
+        }
+    }
+
+    private fun updateOnboardingButton() {
+        btnOnboarding.text = if (splashViewModel.isLastPage(pages.size)) {
+            "Get started"
+        } else {
+            "Next"
         }
     }
 }
